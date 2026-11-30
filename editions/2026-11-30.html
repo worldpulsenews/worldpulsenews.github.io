@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="o1DAHfci0k9iGMSXYxIWsljteU8XfjaraqG8EPt0F3A" />
+<title>Worldpulse: What the World Is Talking About Today</title>
+<meta name="description" content="Worldpulse is a daily front page of what is trending worldwide: world news, business, tech and AI, science, sports, culture and gaming, with every brief linked to its source.">
+<meta property="og:title" content="Worldpulse: What the World Is Talking About Today">
+<meta property="og:description" content="A daily snapshot of the stories people around the world are reading, watching and searching.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e1a2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1a2b'/%3E%3Cpath d='M4 17h6l3-7 5 13 3-6h7' fill='none' stroke='%23e2263d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE an international daily news front page: authoritative, calm, quick to scan, every item sourced
+   IDEA the front page of a global wire service: masthead, section bar, lead, most-read rail, sections, data desk
+   PICTURE the lead illustration plus a family of flat editorial illustrations, one visual motif per section
+   COLOUR white ground, ink #121417, one crimson accent #c8102e, deep navy #0e1a2b for masthead mark, data desk and footer
+   TYPE Source Serif 4 700 headlines + Inter for everything else
+   LAYOUT laptop: utility bar, masthead, sticky section bar, lead | two stories | most-read, section grids, navy data band, calendar, navy footer; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#121417,#eef0f3);--mut:light-dark(#5b6068,#a5abb4);--line:light-dark(#e2e4e8,#262a30);--soft:light-dark(#f4f5f7,#171a1f);--acc:light-dark(#c8102e,#ff5468);--navy:#0e1a2b;--onnavy:#e9eef5;--navmut:#9fb0c6}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:hover h3,a:hover h1,a.hl:hover{text-decoration:underline;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.serif{font-family:"Source Serif 4",Georgia,"Times New Roman",serif}
+.util{border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.util .wrap{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;padding-block:8px}
+.util b{color:var(--ink);font-weight:600}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding-block:22px 18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{flex:none}
+.word{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(32px,4.6vw,48px);letter-spacing:-.02em;line-height:1}
+.mast p{margin:0;color:var(--mut);font-size:15px;max-width:34ch}
+.secnav{position:sticky;top:0;z-index:20;background:var(--bg);border-block:1px solid var(--ink)}
+.secnav .wrap{display:flex;align-items:center;gap:8px 16px}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;font-size:15px;font-weight:600;padding:14px 10px;border-bottom:3px solid transparent;white-space:nowrap}
+.links a:hover{border-bottom-color:var(--acc)}
+.links a.on{border-bottom-color:var(--ink)}
+.find{position:relative;flex:none}
+#q{height:40px;width:220px;border:1px solid var(--line);border-radius:20px;padding:0 14px 0 36px;background:var(--soft);font-size:16px}
+.find svg{position:absolute;left:12px;top:12px;pointer-events:none}
+.ticker{border-bottom:1px solid var(--line)}
+.ticker .wrap{display:flex;gap:14px;align-items:center;padding-block:10px;overflow-x:auto;scrollbar-width:none}
+.ticker .wrap::-webkit-scrollbar{display:none}
+.ticker b{flex:none;font-size:13px;font-weight:700;color:var(--acc)}
+.ticker a{flex:none;font-size:14px;font-weight:500;padding:5px 12px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
+.ticker a:hover{border-color:var(--ink)}
+.front{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) minmax(0,.95fr);gap:28px;padding-block:28px 36px}
+.fig{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--soft)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kick{font-size:13px;font-weight:700;color:var(--acc);margin:14px 0 6px}
+.kick time{color:var(--mut);font-weight:500}
+h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,3.6vw,42px);line-height:1.08;letter-spacing:-.015em;font-weight:700;margin:0 0 12px;text-wrap:balance}
+h2{font-family:"Source Serif 4",Georgia,serif;font-size:26px;line-height:1.15;margin:0;font-weight:700;text-wrap:balance}
+h3{font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.2;margin:0 0 8px;font-weight:700;text-wrap:balance}
+.dek{font-size:17px;margin:0 0 10px;color:var(--ink);max-width:62ch}
+.src{font-size:13px;color:var(--mut);margin:0}
+.src a{color:var(--acc);font-weight:600}
+.src a:hover{text-decoration:underline}
+.mid{display:flex;flex-direction:column;gap:22px;border-left:1px solid var(--line);padding-left:28px}
+.mid article+article{border-top:1px solid var(--line);padding-top:18px}
+.mid p{margin:0 0 8px;font-size:15px}
+.rail{border-left:1px solid var(--line);padding-left:28px}
+.rail h2{font-family:Inter,sans-serif;font-size:15px;font-weight:700;padding-bottom:10px;border-bottom:3px solid var(--ink);margin-bottom:4px}
+.most{list-style:none;margin:0;padding:0;counter-reset:m}
+.most li{counter-increment:m;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.most li::before{content:counter(m);font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-weight:700;line-height:1;color:var(--acc)}
+.most a{font-weight:600;font-size:16px;line-height:1.3}
+.most span{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.sec{padding-block:8px 30px}
+.sechd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:3px solid var(--ink);padding-top:10px;margin-bottom:18px}
+.sechd span{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 24px}
+.card{display:flex;flex-direction:column}
+.card .fig{margin-bottom:12px}
+.card p{margin:0 0 10px;font-size:15px}
+.card .src{margin-top:auto}
+.card.big{grid-column:span 2}
+.card.big h3{font-size:26px}
+.card.big p{font-size:16px}
+.tag{font-size:12px;font-weight:700;color:var(--acc);margin:0 0 6px}
+.tag time{color:var(--mut);font-weight:500}
+.empty{padding:20px 0 40px;color:var(--mut);font-size:17px}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%{background:color-mix(in srgb,var(--acc) 14%,transparent)}100%{background:transparent}}
+.desk{background:var(--navy);color:var(--onnavy);margin-top:12px}
+.desk .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;padding-block:44px}
+.desk .kick{color:#ff6b7c;margin-top:0}
+.desk h2{color:#fff;margin-bottom:6px}
+.desk .src{color:var(--navmut)}
+.desk .src a{color:#ff8a98}
+.rows{margin:18px 0 14px}
+.r{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.4em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
+.r .trk{height:20px}
+.r .fill{height:100%;background:#3b5577;border-radius:0 3px 3px 0}
+.r.top .fill{background:#ff4d63}
+.r .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:18px}
+.fg{border-top:1px solid rgba(255,255,255,.25);padding:12px 0 18px}
+.fg b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,3.2vw,40px);font-weight:700;line-height:1;color:#fff;white-space:nowrap}
+.fg span{display:block;font-size:14px;color:var(--navmut);margin-top:6px;line-height:1.35}
+.cal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 24px}
+.cal li{border-top:1px solid var(--line);padding:12px 0 18px}
+.cal time{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:26px;font-weight:700;color:var(--acc);white-space:nowrap}
+.cal span{font-size:15px}
+footer{background:var(--navy);color:var(--navmut);font-size:14px;margin-top:20px}
+footer .wrap{padding-block:40px 28px}
+.fcols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:28px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.14)}
+footer .word{color:#fff;font-size:30px}
+footer h4{color:#fff;font-size:14px;margin:4px 0 10px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li a{display:inline-block;padding:4px 0;color:var(--onnavy)}
+footer li a:hover{text-decoration:underline}
+footer p{margin:10px 0 0;max-width:62ch}
+.fine{padding-top:18px;font-size:13px}
+@media(max-width:1080px){.front{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.rail{grid-column:1/-1;border-left:0;padding-left:0}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.front{grid-template-columns:minmax(0,1fr)}.mid{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.desk .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.fcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fcols>div:first-child{grid-column:1/-1}.find{display:none}.mast p{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.card.big{grid-column:auto}.card.big h3{font-size:22px}.r{grid-template-columns:minmax(0,1fr) 4.4em}.r .trk{grid-column:1/-1;grid-row:2;height:12px}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="util"><div class="wrap"><span><b id="today">Monday 30 November 2026</b> · Edition for 28–30 November</span><span>A new edition every morning, 06:45 Pakistan time</span></div></div>
+
+<header class="mast"><div class="wrap">
+  <a class="brand" href="../index.html" aria-label="Worldpulse home">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#0e1a2b"/><ellipse cx="22" cy="22" rx="9" ry="21" fill="none" stroke="#3b5577" stroke-width="1.5"/><path d="M1 22h42" stroke="#3b5577" stroke-width="1.5"/><path d="M5 23h8l4-9 6 16 4-8h12" fill="none" stroke="#ff4d63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="word">Worldpulse</span>
+  </a>
+  <p>The stories the world is reading, watching and searching, every morning.</p>
+</div></header>
+
+<nav class="secnav" aria-label="Sections"><div class="wrap">
+  <div class="links" id="links"><a href="#top" class="on">Top stories</a></div>
+  <label class="find"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search today’s stories" aria-label="Search today’s stories"></label>
+</div></nav>
+
+<div class="ticker"><div class="wrap" id="ticker"><b>Trending</b></div></div>
+
+<main id="top">
+<div class="wrap front">
+  <article class="lead">
+    <div class="fig" role="img" aria-label="Illustration of Spain's 350-seat parliament, shaded roughly by the provisional count">
+      <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1a2b"/><stop offset="1" stop-color="#1c2f4a"/></linearGradient></defs>
+        <rect width="800" height="450" fill="url(#hall)"/>
+        <g id="stars" opacity="0"></g>
+        <path d="M40 425 A360 360 0 0 1 760 425" fill="none" stroke="#2f4566" stroke-width="2"/>
+        <rect x="0" y="425" width="800" height="25" fill="#0a1320"/>
+        <path d="M120 425 A280 280 0 0 1 680 425" fill="none" stroke="#24364f" stroke-width="1"/>
+        <circle cx="280.0" cy="415.0" r="7.2" fill="#d8333a"/><circle cx="256.7" cy="415.0" r="7.2" fill="#d8333a"/><circle cx="233.3" cy="415.0" r="7.2" fill="#d8333a"/><circle cx="210.0" cy="415.0" r="7.2" fill="#d8333a"/><circle cx="186.7" cy="415.0" r="7.2" fill="#d8333a"/><circle cx="163.3" cy="415.0" r="7.2" fill="#d8333a"/><circle cx="140.0" cy="415.0" r="7.2" fill="#d8333a"/><circle cx="116.7" cy="415.0" r="7.2" fill="#d8333a"/><circle cx="93.3" cy="415.0" r="7.2" fill="#d8333a"/><circle cx="70.0" cy="415.0" r="7.2" fill="#d8333a"/><circle cx="70.7" cy="394.3" r="7.2" fill="#d8333a"/><circle cx="94.0" cy="394.5" r="7.2" fill="#d8333a"/><circle cx="117.4" cy="394.3" r="7.2" fill="#d8333a"/><circle cx="140.8" cy="394.1" r="7.2" fill="#d8333a"/><circle cx="164.2" cy="394.4" r="7.2" fill="#d8333a"/><circle cx="187.7" cy="394.1" r="7.2" fill="#d8333a"/><circle cx="211.1" cy="394.5" r="7.2" fill="#d8333a"/><circle cx="234.6" cy="394.1" r="7.2" fill="#d8333a"/><circle cx="72.6" cy="373.6" r="7.2" fill="#d8333a"/><circle cx="96.1" cy="374.1" r="7.2" fill="#d8333a"/><circle cx="119.7" cy="373.7" r="7.2" fill="#d8333a"/><circle cx="258.3" cy="393.6" r="7.2" fill="#d8333a"/><circle cx="143.4" cy="373.3" r="7.2" fill="#d8333a"/><circle cx="281.8" cy="394.2" r="7.2" fill="#d8333a"/><circle cx="166.9" cy="373.9" r="7.2" fill="#d8333a"/><circle cx="75.8" cy="353.2" r="7.2" fill="#d8333a"/><circle cx="190.8" cy="373.4" r="7.2" fill="#d8333a"/><circle cx="99.5" cy="353.9" r="7.2" fill="#d8333a"/><circle cx="214.4" cy="374.2" r="7.2" fill="#d8333a"/><circle cx="123.4" cy="353.4" r="7.2" fill="#d8333a"/><circle cx="147.6" cy="352.8" r="7.2" fill="#d8333a"/><circle cx="238.6" cy="373.6" r="7.2" fill="#d8333a"/><circle cx="80.4" cy="332.9" r="7.2" fill="#d8333a"/><circle cx="171.4" cy="353.7" r="7.2" fill="#d8333a"/><circle cx="104.2" cy="334.0" r="7.2" fill="#d8333a"/><circle cx="128.7" cy="333.4" r="7.2" fill="#d8333a"/><circle cx="195.9" cy="353.1" r="7.2" fill="#d8333a"/><circle cx="263.0" cy="372.8" r="7.2" fill="#d8333a"/><circle cx="86.2" cy="313.0" r="7.2" fill="#d8333a"/><circle cx="153.4" cy="332.7" r="7.2" fill="#d8333a"/><circle cx="219.9" cy="354.3" r="7.2" fill="#d8333a"/><circle cx="110.3" cy="314.4" r="7.2" fill="#d8333a"/><circle cx="287.2" cy="374.0" r="7.2" fill="#d8333a"/><circle cx="177.6" cy="334.1" r="7.2" fill="#d8333a"/><circle cx="135.4" cy="313.8" r="7.2" fill="#d8333a"/><circle cx="245.0" cy="353.6" r="7.2" fill="#d8333a"/><circle cx="93.2" cy="293.5" r="7.2" fill="#d8333a"/><circle cx="202.9" cy="333.4" r="7.2" fill="#d8333a"/><circle cx="117.7" cy="295.3" r="7.2" fill="#d8333a"/><circle cx="160.8" cy="313.1" r="7.2" fill="#d8333a"/><circle cx="227.6" cy="335.2" r="7.2" fill="#d8333a"/><circle cx="185.5" cy="315.0" r="7.2" fill="#d8333a"/><circle cx="143.5" cy="294.7" r="7.2" fill="#d8333a"/><circle cx="101.4" cy="274.5" r="7.2" fill="#d8333a"/><circle cx="270.9" cy="352.8" r="7.2" fill="#d8333a"/><circle cx="126.3" cy="276.7" r="7.2" fill="#d8333a"/><circle cx="169.8" cy="294.2" r="7.2" fill="#d8333a"/><circle cx="211.9" cy="314.4" r="7.2" fill="#d8333a"/><circle cx="253.9" cy="334.7" r="7.2" fill="#d8333a"/><circle cx="110.8" cy="256.0" r="7.2" fill="#d8333a"/><circle cx="152.9" cy="276.3" r="7.2" fill="#d8333a"/><circle cx="296.1" cy="355.0" r="7.2" fill="#d8333a"/><circle cx="195.0" cy="296.7" r="7.2" fill="#d8333a"/><circle cx="136.1" cy="258.7" r="7.2" fill="#d8333a"/><circle cx="237.2" cy="317.0" r="7.2" fill="#d8333a"/><circle cx="180.3" cy="276.0" r="7.2" fill="#d8333a"/><circle cx="121.4" cy="238.2" r="7.2" fill="#d8333a"/><circle cx="163.7" cy="258.7" r="7.2" fill="#d8333a"/><circle cx="222.6" cy="296.5" r="7.2" fill="#d8333a"/><circle cx="281.6" cy="334.3" r="7.2" fill="#d8333a"/><circle cx="147.2" cy="241.4" r="7.2" fill="#d8333a"/><circle cx="206.1" cy="279.3" r="7.2" fill="#d8333a"/><circle cx="265.2" cy="317.0" r="7.2" fill="#d8333a"/><circle cx="133.0" cy="221.0" r="7.2" fill="#d8333a"/><circle cx="192.1" cy="258.8" r="7.2" fill="#d8333a"/><circle cx="248.7" cy="300.0" r="7.2" fill="#d8333a"/><circle cx="175.7" cy="241.8" r="7.2" fill="#d8333a"/><circle cx="159.3" cy="224.9" r="7.2" fill="#d8333a"/><circle cx="235.1" cy="279.7" r="7.2" fill="#d8333a"/><circle cx="145.7" cy="204.7" r="7.2" fill="#d8333a"/><circle cx="308.1" cy="337.9" r="7.2" fill="#d8333a"/><circle cx="218.7" cy="262.9" r="7.2" fill="#d8333a"/><circle cx="205.4" cy="242.6" r="7.2" fill="#d8333a"/><circle cx="189.0" cy="225.9" r="7.2" fill="#d8333a"/><circle cx="172.6" cy="209.3" r="7.2" fill="#d8333a"/><circle cx="294.9" cy="317.5" r="7.2" fill="#d8333a"/><circle cx="278.5" cy="300.9" r="7.2" fill="#d8333a"/><circle cx="159.4" cy="189.1" r="7.2" fill="#d8333a"/><circle cx="262.1" cy="284.3" r="7.2" fill="#d8333a"/><circle cx="249.2" cy="264.2" r="7.2" fill="#d8333a"/><circle cx="232.7" cy="247.7" r="7.2" fill="#d8333a"/><circle cx="186.8" cy="194.6" r="7.2" fill="#d8333a"/><circle cx="203.3" cy="211.0" r="7.2" fill="#d8333a"/><circle cx="219.9" cy="227.5" r="7.2" fill="#d8333a"/><circle cx="174.1" cy="174.4" r="7.2" fill="#d8333a"/><circle cx="277.0" cy="270.2" r="7.2" fill="#d8333a"/><circle cx="202.0" cy="180.8" r="7.2" fill="#d8333a"/><circle cx="322.9" cy="323.1" r="7.2" fill="#d8333a"/><circle cx="247.9" cy="233.7" r="7.2" fill="#d8333a"/><circle cx="218.8" cy="197.2" r="7.2" fill="#d8333a"/><circle cx="293.8" cy="286.6" r="7.2" fill="#d8333a"/><circle cx="189.7" cy="160.7" r="7.2" fill="#d8333a"/><circle cx="264.7" cy="250.1" r="7.2" fill="#d8333a"/><circle cx="235.6" cy="213.6" r="7.2" fill="#d8333a"/><circle cx="310.6" cy="302.9" r="7.2" fill="#d8333a"/><circle cx="218.1" cy="168.1" r="7.2" fill="#d8333a"/><circle cx="206.0" cy="148.0" r="7.2" fill="#d8333a"/><circle cx="235.1" cy="184.6" r="7.2" fill="#d8333a"/><circle cx="264.3" cy="221.1" r="7.2" fill="#d8333a"/><circle cx="252.3" cy="201.0" r="7.2" fill="#d8333a"/><circle cx="293.4" cy="257.7" r="7.2" fill="#d8333a"/><circle cx="281.5" cy="237.6" r="7.2" fill="#d8333a"/><circle cx="235.0" cy="156.5" r="7.2" fill="#d8333a"/><circle cx="310.7" cy="274.3" r="7.2" fill="#d8333a"/><circle cx="223.2" cy="136.4" r="7.2" fill="#d8333a"/><circle cx="252.4" cy="173.1" r="7.2" fill="#d8333a"/><circle cx="340.0" cy="311.1" r="7.2" fill="#d8333a"/><circle cx="328.3" cy="290.9" r="7.2" fill="#d8333a"/><circle cx="281.7" cy="210.0" r="7.2" fill="#8f99a6"/><circle cx="270.0" cy="189.8" r="7.2" fill="#8f99a6"/><circle cx="241.0" cy="125.8" r="7.2" fill="#8f99a6"/><circle cx="252.6" cy="146.1" r="7.2" fill="#8f99a6"/><circle cx="299.4" cy="226.9" r="7.2" fill="#8f99a6"/><circle cx="311.0" cy="247.1" r="7.2" fill="#8f99a6"/><circle cx="270.4" cy="163.0" r="7.2" fill="#8f99a6"/><circle cx="288.5" cy="180.1" r="7.2" fill="#8f99a6"/><circle cx="329.0" cy="264.2" r="7.2" fill="#8f99a6"/><circle cx="259.5" cy="116.4" r="7.2" fill="#8f99a6"/><circle cx="300.0" cy="200.5" r="7.2" fill="#8f99a6"/><circle cx="270.9" cy="136.8" r="7.2" fill="#8f99a6"/><circle cx="289.2" cy="154.2" r="7.2" fill="#8f99a6"/><circle cx="318.4" cy="217.9" r="7.2" fill="#8f99a6"/><circle cx="329.7" cy="238.5" r="7.2" fill="#8f99a6"/><circle cx="278.5" cy="108.2" r="7.2" fill="#8f99a6"/><circle cx="347.6" cy="281.6" r="7.2" fill="#8f99a6"/><circle cx="289.8" cy="128.8" r="7.2" fill="#8f99a6"/><circle cx="307.8" cy="171.9" r="7.2" fill="#8f99a6"/><circle cx="359.0" cy="302.2" r="7.2" fill="#8f99a6"/><circle cx="319.1" cy="192.6" r="7.2" fill="#8f99a6"/><circle cx="308.5" cy="146.8" r="7.2" fill="#8f99a6"/><circle cx="348.5" cy="256.5" r="7.2" fill="#8f99a6"/><circle cx="298.0" cy="101.2" r="7.2" fill="#8f99a6"/><circle cx="309.1" cy="122.1" r="7.2" fill="#8f99a6"/><circle cx="338.1" cy="210.9" r="7.2" fill="#8f99a6"/><circle cx="327.7" cy="165.3" r="7.2" fill="#8f99a6"/><circle cx="349.2" cy="231.9" r="7.2" fill="#8f99a6"/><circle cx="338.7" cy="186.4" r="7.2" fill="#8f99a6"/><circle cx="328.3" cy="140.9" r="7.2" fill="#8f99a6"/><circle cx="317.9" cy="95.4" r="7.2" fill="#8f99a6"/><circle cx="328.9" cy="116.7" r="7.2" fill="#8f99a6"/><circle cx="368.1" cy="275.3" r="7.2" fill="#8f99a6"/><circle cx="348.0" cy="160.3" r="7.2" fill="#8f99a6"/><circle cx="358.4" cy="205.8" r="7.2" fill="#8f99a6"/><circle cx="368.8" cy="251.3" r="7.2" fill="#8f99a6"/><circle cx="338.2" cy="90.8" r="7.2" fill="#8f99a6"/><circle cx="348.5" cy="136.4" r="7.2" fill="#8f99a6"/><circle cx="379.2" cy="296.8" r="7.2" fill="#8f99a6"/><circle cx="358.9" cy="181.9" r="7.2" fill="#8f99a6"/><circle cx="349.0" cy="112.6" r="7.2" fill="#8f99a6"/><circle cx="369.3" cy="227.5" r="7.2" fill="#8f99a6"/><circle cx="358.6" cy="87.6" r="7.2" fill="#8f99a6"/><circle cx="368.7" cy="156.9" r="7.2" fill="#2c6fd1"/><circle cx="369.0" cy="133.4" r="7.2" fill="#2c6fd1"/><circle cx="369.3" cy="109.9" r="7.2" fill="#2c6fd1"/><circle cx="379.1" cy="202.7" r="7.2" fill="#2c6fd1"/><circle cx="379.4" cy="179.2" r="7.2" fill="#2c6fd1"/><circle cx="389.3" cy="272.1" r="7.2" fill="#2c6fd1"/><circle cx="389.5" cy="248.7" r="7.2" fill="#2c6fd1"/><circle cx="379.3" cy="85.7" r="7.2" fill="#2c6fd1"/><circle cx="389.7" cy="225.3" r="7.2" fill="#2c6fd1"/><circle cx="389.5" cy="155.2" r="7.2" fill="#2c6fd1"/><circle cx="389.7" cy="131.9" r="7.2" fill="#2c6fd1"/><circle cx="389.8" cy="108.5" r="7.2" fill="#2c6fd1"/><circle cx="400.0" cy="295.0" r="7.2" fill="#2c6fd1"/><circle cx="400.0" cy="201.7" r="7.2" fill="#2c6fd1"/><circle cx="400.0" cy="178.3" r="7.2" fill="#2c6fd1"/><circle cx="400.0" cy="85.0" r="7.2" fill="#2c6fd1"/><circle cx="410.2" cy="108.5" r="7.2" fill="#2c6fd1"/><circle cx="410.3" cy="131.9" r="7.2" fill="#2c6fd1"/><circle cx="410.5" cy="155.2" r="7.2" fill="#2c6fd1"/><circle cx="410.3" cy="225.3" r="7.2" fill="#2c6fd1"/><circle cx="410.5" cy="248.7" r="7.2" fill="#2c6fd1"/><circle cx="420.7" cy="85.7" r="7.2" fill="#2c6fd1"/><circle cx="410.7" cy="272.1" r="7.2" fill="#2c6fd1"/><circle cx="420.6" cy="179.2" r="7.2" fill="#2c6fd1"/><circle cx="420.9" cy="202.7" r="7.2" fill="#2c6fd1"/><circle cx="430.7" cy="109.9" r="7.2" fill="#2c6fd1"/><circle cx="431.0" cy="133.4" r="7.2" fill="#2c6fd1"/><circle cx="431.3" cy="156.9" r="7.2" fill="#2c6fd1"/><circle cx="441.4" cy="87.6" r="7.2" fill="#2c6fd1"/><circle cx="430.7" cy="227.5" r="7.2" fill="#2c6fd1"/><circle cx="451.0" cy="112.6" r="7.2" fill="#2c6fd1"/><circle cx="420.8" cy="296.8" r="7.2" fill="#2c6fd1"/><circle cx="441.1" cy="181.9" r="7.2" fill="#2c6fd1"/><circle cx="451.5" cy="136.4" r="7.2" fill="#2c6fd1"/><circle cx="431.2" cy="251.3" r="7.2" fill="#2c6fd1"/><circle cx="461.8" cy="90.8" r="7.2" fill="#2c6fd1"/><circle cx="441.6" cy="205.8" r="7.2" fill="#2c6fd1"/><circle cx="452.0" cy="160.3" r="7.2" fill="#2c6fd1"/><circle cx="431.9" cy="275.3" r="7.2" fill="#2c6fd1"/><circle cx="471.1" cy="116.7" r="7.2" fill="#2c6fd1"/><circle cx="482.1" cy="95.4" r="7.2" fill="#2c6fd1"/><circle cx="471.7" cy="140.9" r="7.2" fill="#2c6fd1"/><circle cx="461.3" cy="186.4" r="7.2" fill="#2c6fd1"/><circle cx="450.8" cy="231.9" r="7.2" fill="#2c6fd1"/><circle cx="472.3" cy="165.3" r="7.2" fill="#2c6fd1"/><circle cx="461.9" cy="210.9" r="7.2" fill="#2c6fd1"/><circle cx="490.9" cy="122.1" r="7.2" fill="#2c6fd1"/><circle cx="451.5" cy="256.5" r="7.2" fill="#2c6fd1"/><circle cx="502.0" cy="101.2" r="7.2" fill="#2c6fd1"/><circle cx="491.5" cy="146.8" r="7.2" fill="#2c6fd1"/><circle cx="441.0" cy="302.2" r="7.2" fill="#2c6fd1"/><circle cx="480.9" cy="192.6" r="7.2" fill="#2c6fd1"/><circle cx="492.2" cy="171.9" r="7.2" fill="#2c6fd1"/><circle cx="510.2" cy="128.8" r="7.2" fill="#2c6fd1"/><circle cx="452.4" cy="281.6" r="7.2" fill="#2c6fd1"/><circle cx="521.5" cy="108.2" r="7.2" fill="#2c6fd1"/><circle cx="470.3" cy="238.5" r="7.2" fill="#2c6fd1"/><circle cx="481.6" cy="217.9" r="7.2" fill="#2c6fd1"/><circle cx="510.8" cy="154.2" r="7.2" fill="#2c6fd1"/><circle cx="529.1" cy="136.8" r="7.2" fill="#2c6fd1"/><circle cx="500.0" cy="200.5" r="7.2" fill="#2c6fd1"/><circle cx="471.0" cy="264.2" r="7.2" fill="#2c6fd1"/><circle cx="540.5" cy="116.4" r="7.2" fill="#2c6fd1"/><circle cx="511.5" cy="180.1" r="7.2" fill="#2c6fd1"/><circle cx="529.6" cy="163.0" r="7.2" fill="#2c6fd1"/><circle cx="489.0" cy="247.1" r="7.2" fill="#2c6fd1"/><circle cx="500.6" cy="226.9" r="7.2" fill="#2c6fd1"/><circle cx="547.4" cy="146.1" r="7.2" fill="#2c6fd1"/><circle cx="559.0" cy="125.8" r="7.2" fill="#2c6fd1"/><circle cx="460.0" cy="311.1" r="7.2" fill="#2c6fd1"/><circle cx="471.7" cy="290.9" r="7.2" fill="#2c6fd1"/><circle cx="518.3" cy="210.0" r="7.2" fill="#2c6fd1"/><circle cx="530.0" cy="189.8" r="7.2" fill="#2c6fd1"/><circle cx="547.6" cy="173.1" r="7.2" fill="#2c6fd1"/><circle cx="489.3" cy="274.3" r="7.2" fill="#2c6fd1"/><circle cx="576.8" cy="136.4" r="7.2" fill="#2c6fd1"/><circle cx="565.0" cy="156.5" r="7.2" fill="#2c6fd1"/><circle cx="518.5" cy="237.6" r="7.2" fill="#2c6fd1"/><circle cx="506.6" cy="257.7" r="7.2" fill="#2c6fd1"/><circle cx="547.7" cy="201.0" r="7.2" fill="#2c6fd1"/><circle cx="535.7" cy="221.1" r="7.2" fill="#2c6fd1"/><circle cx="564.9" cy="184.6" r="7.2" fill="#2c6fd1"/><circle cx="594.0" cy="148.0" r="7.2" fill="#2c6fd1"/><circle cx="581.9" cy="168.1" r="7.2" fill="#2c6fd1"/><circle cx="489.4" cy="302.9" r="7.2" fill="#2c6fd1"/><circle cx="564.4" cy="213.6" r="7.2" fill="#2c6fd1"/><circle cx="535.3" cy="250.1" r="7.2" fill="#2c6fd1"/><circle cx="506.2" cy="286.6" r="7.2" fill="#2c6fd1"/><circle cx="610.3" cy="160.7" r="7.2" fill="#2c6fd1"/><circle cx="581.2" cy="197.2" r="7.2" fill="#2c6fd1"/><circle cx="477.1" cy="323.1" r="7.2" fill="#2c6fd1"/><circle cx="552.1" cy="233.7" r="7.2" fill="#2c6fd1"/><circle cx="598.0" cy="180.8" r="7.2" fill="#2c6fd1"/><circle cx="523.0" cy="270.2" r="7.2" fill="#2c6fd1"/><circle cx="625.9" cy="174.4" r="7.2" fill="#2c6fd1"/><circle cx="580.1" cy="227.5" r="7.2" fill="#2c6fd1"/><circle cx="596.7" cy="211.0" r="7.2" fill="#2c6fd1"/><circle cx="613.2" cy="194.6" r="7.2" fill="#2c6fd1"/><circle cx="550.8" cy="264.2" r="7.2" fill="#2c6fd1"/><circle cx="567.3" cy="247.7" r="7.2" fill="#2c6fd1"/><circle cx="537.9" cy="284.3" r="7.2" fill="#2c6fd1"/><circle cx="521.5" cy="300.9" r="7.2" fill="#2c6fd1"/><circle cx="640.6" cy="189.1" r="7.2" fill="#2c6fd1"/><circle cx="505.1" cy="317.5" r="7.2" fill="#2c6fd1"/><circle cx="627.4" cy="209.3" r="7.2" fill="#2c6fd1"/><circle cx="611.0" cy="225.9" r="7.2" fill="#2c6fd1"/><circle cx="594.6" cy="242.6" r="7.2" fill="#2c6fd1"/><circle cx="491.9" cy="337.9" r="7.2" fill="#2c6fd1"/><circle cx="581.3" cy="262.9" r="7.2" fill="#2c6fd1"/><circle cx="654.3" cy="204.7" r="7.2" fill="#2c6fd1"/><circle cx="564.9" cy="279.7" r="7.2" fill="#2c6fd1"/><circle cx="640.7" cy="224.9" r="7.2" fill="#2c6fd1"/><circle cx="624.3" cy="241.8" r="7.2" fill="#2c6fd1"/><circle cx="551.3" cy="300.0" r="7.2" fill="#2c6fd1"/><circle cx="607.9" cy="258.8" r="7.2" fill="#2c6fd1"/><circle cx="534.8" cy="317.0" r="7.2" fill="#2c6fd1"/><circle cx="667.0" cy="221.0" r="7.2" fill="#2c6fd1"/><circle cx="593.9" cy="279.3" r="7.2" fill="#2c6fd1"/><circle cx="652.8" cy="241.4" r="7.2" fill="#2c6fd1"/><circle cx="518.4" cy="334.3" r="7.2" fill="#2c6fd1"/><circle cx="577.4" cy="296.5" r="7.2" fill="#2c6fd1"/><circle cx="636.3" cy="258.7" r="7.2" fill="#2c6fd1"/><circle cx="678.6" cy="238.2" r="7.2" fill="#2c6fd1"/><circle cx="619.7" cy="276.0" r="7.2" fill="#2c6fd1"/><circle cx="562.8" cy="317.0" r="7.2" fill="#2c6fd1"/><circle cx="663.9" cy="258.7" r="7.2" fill="#2c6fd1"/><circle cx="503.9" cy="355.0" r="7.2" fill="#2c6fd1"/><circle cx="605.0" cy="296.7" r="7.2" fill="#2c6fd1"/><circle cx="647.1" cy="276.3" r="7.2" fill="#2c6fd1"/><circle cx="546.1" cy="334.7" r="7.2" fill="#2c6fd1"/><circle cx="689.2" cy="256.0" r="7.2" fill="#2c6fd1"/><circle cx="588.1" cy="314.4" r="7.2" fill="#2c6fd1"/><circle cx="630.2" cy="294.2" r="7.2" fill="#2c6fd1"/><circle cx="673.7" cy="276.7" r="7.2" fill="#2c6fd1"/><circle cx="529.1" cy="352.8" r="7.2" fill="#6fa0e6"/><circle cx="698.6" cy="274.5" r="7.2" fill="#6fa0e6"/><circle cx="656.5" cy="294.7" r="7.2" fill="#5aa84a"/><circle cx="614.5" cy="315.0" r="7.2" fill="#5aa84a"/><circle cx="572.4" cy="335.2" r="7.2" fill="#5aa84a"/><circle cx="639.2" cy="313.1" r="7.2" fill="#5aa84a"/><circle cx="682.3" cy="295.3" r="7.2" fill="#5aa84a"/><circle cx="597.1" cy="333.4" r="7.2" fill="#5aa84a"/><circle cx="555.0" cy="353.6" r="7.2" fill="#5aa84a"/><circle cx="706.8" cy="293.5" r="7.2" fill="#5aa84a"/><circle cx="664.6" cy="313.8" r="7.2" fill="#5aa84a"/><circle cx="512.8" cy="374.0" r="7.2" fill="#5aa84a"/><circle cx="622.4" cy="334.1" r="7.2" fill="#5aa84a"/><circle cx="689.7" cy="314.4" r="7.2" fill="#5aa84a"/><circle cx="580.1" cy="354.3" r="7.2" fill="#5aa84a"/><circle cx="646.6" cy="332.7" r="7.2" fill="#5aa84a"/><circle cx="713.8" cy="313.0" r="7.2" fill="#5aa84a"/><circle cx="537.0" cy="372.8" r="7.2" fill="#5aa84a"/><circle cx="604.1" cy="353.1" r="7.2" fill="#5aa84a"/><circle cx="671.3" cy="333.4" r="7.2" fill="#5aa84a"/><circle cx="695.8" cy="334.0" r="7.2" fill="#5aa84a"/><circle cx="628.6" cy="353.7" r="7.2" fill="#5aa84a"/><circle cx="561.4" cy="373.6" r="7.2" fill="#5aa84a"/><circle cx="719.6" cy="332.9" r="7.2" fill="#5aa84a"/><circle cx="652.4" cy="352.8" r="7.2" fill="#5aa84a"/><circle cx="676.6" cy="353.4" r="7.2" fill="#5aa84a"/><circle cx="585.6" cy="374.2" r="7.2" fill="#5aa84a"/><circle cx="700.5" cy="353.9" r="7.2" fill="#5aa84a"/><circle cx="609.2" cy="373.4" r="7.2" fill="#5aa84a"/><circle cx="724.2" cy="353.2" r="7.2" fill="#5aa84a"/><circle cx="518.2" cy="394.2" r="7.2" fill="#5aa84a"/><circle cx="633.1" cy="373.9" r="7.2" fill="#5aa84a"/><circle cx="656.6" cy="373.3" r="7.2" fill="#5aa84a"/><circle cx="541.7" cy="393.6" r="7.2" fill="#5aa84a"/><circle cx="680.3" cy="373.7" r="7.2" fill="#5aa84a"/><circle cx="703.9" cy="374.1" r="7.2" fill="#5aa84a"/><circle cx="565.4" cy="394.1" r="7.2" fill="#5aa84a"/><circle cx="727.4" cy="373.6" r="7.2" fill="#5aa84a"/><circle cx="588.9" cy="394.5" r="7.2" fill="#5aa84a"/><circle cx="612.3" cy="394.1" r="7.2" fill="#5aa84a"/><circle cx="635.8" cy="394.4" r="7.2" fill="#5aa84a"/><circle cx="659.2" cy="394.1" r="7.2" fill="#5aa84a"/><circle cx="682.6" cy="394.3" r="7.2" fill="#5aa84a"/><circle cx="706.0" cy="394.5" r="7.2" fill="#5aa84a"/><circle cx="729.3" cy="394.3" r="7.2" fill="#5aa84a"/><circle cx="520.0" cy="415.0" r="7.2" fill="#5aa84a"/><circle cx="543.3" cy="415.0" r="7.2" fill="#5aa84a"/><circle cx="566.7" cy="415.0" r="7.2" fill="#5aa84a"/><circle cx="590.0" cy="415.0" r="7.2" fill="#5aa84a"/><circle cx="613.3" cy="415.0" r="7.2" fill="#5aa84a"/><circle cx="636.7" cy="415.0" r="7.2" fill="#5aa84a"/><circle cx="660.0" cy="415.0" r="7.2" fill="#5aa84a"/><circle cx="683.3" cy="415.0" r="7.2" fill="#5aa84a"/><circle cx="706.7" cy="415.0" r="7.2" fill="#5aa84a"/><circle cx="730.0" cy="415.0" r="7.2" fill="#5aa84a"/>
+        <rect x="372" y="388" width="56" height="30" rx="4" fill="#24364f"/>
+      </svg>
+    </div>
+    <p class="kick">Spain <time>· 29 November</time></p>
+    <h1>Spain’s right wins a majority as Sánchez concedes defeat</h1>
+    <p class="dek">The conservative People’s Party and the far-right Vox, with a small regional ally, held around 186 of the 350 seats in the provisional count of Sunday’s snap election, above the 176 needed for a majority. Prime Minister Pedro Sánchez conceded after eight years in power and called PP leader Alberto Núñez Feijóo to congratulate him. Vox rose to 53 seats from 33 in 2023; a PP–Vox national government would be the first with the far right since Spain returned to democracy.</p>
+    <p class="src">Sources: <a href="https://www.rte.ie/news/2026/1129/1601031-spain-election/">RTÉ News</a> · <a href="https://gsmglobalnews.com/article/d20261129-spainresult1.html">GSM News</a></p>
+  </article>
+  <div class="mid" id="mid"></div>
+  <aside class="rail" aria-labelledby="mostH">
+    <h2 id="mostH">Most talked about</h2>
+    <ol class="most" id="most"></ol>
+  </aside>
+</div>
+
+<div id="sections"></div>
+
+<section class="desk" aria-labelledby="deskH"><div class="wrap">
+  <div>
+    <p class="kick">Social video · 18 November</p>
+    <h2 id="deskH">GTA VI owned the feeds in its launch week</h2>
+    <p class="src">Most-watched topics on TikTok and Instagram, peak views an hour, across Virlo’s tracked regions.</p>
+    <div class="rows" id="rows"></div>
+    <p class="src">Source: <a href="https://virlo.ai/trending/2026-11-18">Virlo topic trends, 18 Nov 2026</a></p>
+  </div>
+  <div>
+    <p class="kick">Numbers of the day</p>
+    <h2>The figures behind the headlines</h2>
+    <div class="figs" id="figs"></div>
+  </div>
+</div></section>
+
+<section class="sec" aria-labelledby="calH"><div class="wrap" style="padding-top:36px">
+  <div class="sechd"><h2 id="calH">Coming up</h2><span>Dates to watch</span></div>
+  <ul class="cal" id="cal"></ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fcols">
+    <div>
+      <span class="word">Worldpulse</span>
+      <p>A daily front page of what people around the world are reading, watching and searching. Every brief is written in our own words and links to its source.</p>
+    </div>
+    <div><h4>Sections</h4><ul id="fsec"></ul></div>
+    <div><h4>Worldpulse</h4><ul><li><a href="../archive.html">Archive</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy policy</a></li></ul></div>
+  </div>
+  <p class="fine">Edition of 30 November 2026. Briefs are researched and drafted with the help of Claude, an AI made by Anthropic, and published every morning, Pakistan time. Figures marked as forecasts or estimates are not final.</p>
+</div></footer>
+
+<script>
+{
+const CATS=[['world','World'],['biz','Business'],['tech','Tech & AI'],['sci','Science & space'],['sport','Sports'],['ent','Culture'],['game','Gaming']];
+const NAME=Object.fromEntries(CATS);
+const S=[
+{c:'world',d:'29 Nov',h:1,k:'Pakistan troops',t:'Pakistan says it will send troops to strengthen Saudi defences',b:'Islamabad announced it will send forces to Saudi Arabia after a wave of Houthi attacks, a day after the Mecca alliance met in Islamabad. The Saudi-led coalition said it intercepted three Houthi ballistic missiles and vowed a response.',s:'US News America',u:'https://usnewsamerica.com/the-morning-briefing-november-29-2026/'},
+{c:'world',d:'28 Nov',h:1,k:'Taiwan results',t:'Taiwan’s KMT keeps Taipei as the DPP gains ground',b:'Mayor Chiang Wan-an won a second term after Puma Shen conceded, but the governing DPP took back Taichung and held Tainan, leaving the parties close on local seats. Beijing said it had “noted” the results.',s:'Al Jazeera',u:'https://www.aljazeera.com/news/2026/11/28/taiwan-opposition-party-wins-re-election-in-taipei-mayoral-race'},
+{c:'world',d:'29 Nov',t:'Zelenskyy offers a ceasefire on current front lines',b:'Ukraine’s president told Al Jazeera that a halt along today’s front line could be a starting point for peace talks with Russia, a day after the two sides traded huge drone barrages.',s:'US News America',u:'https://usnewsamerica.com/the-morning-briefing-november-29-2026/'},
+{c:'world',d:'29 Nov',t:'Gaza envoy warns Netanyahu over ceasefire commitments',b:'Nickolay Mladenov, the Board of Peace’s Gaza envoy, said the body will hand back its Gaza mandate unless Israel meets its ceasefire commitments, the Times of Israel reported.',s:'The Boston Report',u:'https://thebostonreport.com/2026/11/29/morning-briefing-november-29-2026'},
+{c:'world',d:'29 Nov',t:'Netanyahu offers his rival the first turn as prime minister',b:'Gadi Eisenkot, leader of the Yashar party, invited caretaker Prime Minister Benjamin Netanyahu to coalition talks hours after the offer.',s:'Anadolu Agency',u:'https://aa.com.tr/en/world/morning-briefing-nov-29-2026/4141754'},
+{c:'world',d:'29 Nov',t:'School blast in Afghanistan kills 10',b:'The death toll from an explosion at a school in Kunar province rose to 10, with 110 people wounded.',s:'US News America',u:'https://usnewsamerica.com/the-morning-briefing-november-29-2026/'},
+{c:'world',d:'29 Nov',t:'Victoria ends 12 years of Labor rule',b:'The Liberal-National Coalition led by 36-year-old Jess Wilson won a clear majority in the Australian state, and outgoing Premier Ben Carroll lost his own seat.',s:'Jeffery Mead',u:'https://thejefferymead.substack.com/p/morning-briefing-november-29-2026'},
+{c:'world',d:'28 Nov',t:'Russia and Ukraine trade huge drone barrages',b:'Russia said it downed 1,246 Ukrainian drones overnight, more than 400 aimed at Moscow, while a Russian strike on Nizhyn killed seven people.',s:'The Boston Report',u:'https://thebostonreport.com/2026/11/28/morning-briefing-november-28-2026'},
+{c:'sci',d:'29 Nov',h:1,k:'LA quake',t:'Magnitude 5.0 quake shakes Los Angeles',b:'The quake struck off the city’s beaches. Glass shattered and ceiling panels fell at LAX’s Terminal 7, and Caltech seismologists counted about 40 aftershocks by early afternoon, which they called normal.',s:'Jeffery Mead',u:'https://thejefferymead.substack.com/p/morning-briefing-november-29-2026'},
+{c:'sci',d:'29 Nov',t:'Magnitude 6.2 quake strikes Kamchatka',b:'Russia’s Geophysical Service reported the quake off the Kamchatka Peninsula.',s:'Anadolu Agency',u:'https://aa.com.tr/en/world/morning-briefing-nov-29-2026/4141754'},
+{c:'sci',d:'25 Nov',t:'Pakistan’s first astronaut is aboard China’s space station',b:'Muhammad Zeeshan Ali flew on Shenzhou-24 and docked with Tiangong 3 hours 38 minutes after launch, the first foreign astronaut to visit China’s station.',s:'Dawn',u:'https://www.dawn.com/news/2046753/chinas-shenzhou-24-docks-with-space-station-carrying-pakistans-first-astronaut-in-orbit'},
+{c:'sci',d:'26 Nov',t:'Earth runs at a record 2.24°C above preindustrial',b:'Global temperatures stayed at least 2°C above preindustrial levels for six days in a row, peaking at a record 2.24°C.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-26/'},
+{c:'biz',d:'30 Nov',h:1,k:'Cyber Monday',t:'Cyber Monday is forecast to pass $15 billion online',b:'Adobe expects US shoppers to spend $15.1 billion online today, the first day ever above $15 billion, after early tallies put Black Friday past $9.7 billion.',s:'Adobe',u:'https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record'},
+{c:'biz',d:'29 Nov',t:'OPEC+ holds output steady',b:'The producer group kept production unchanged as the Gulf conflict keeps pressure on shipping through the Strait of Hormuz.',s:'AND Magazine',u:'https://andmagazine.substack.com/p/morning-brief-29-november-2026'},
+{c:'biz',d:'28 Nov',t:'Biggest US bank failure since April 2024',b:'Regulators closed United Fidelity Bank in Indiana, while US stocks posted their best week since April 2025.',s:'US News America',u:'https://usnewsamerica.com/the-morning-briefing-november-28-2026/'},
+{c:'biz',d:'28 Nov',t:'France slips into recession and S&P turns negative',b:'France’s statistics office confirmed a recession, and S&P cut the country’s outlook to negative while keeping its A+ rating.',s:'US News America',u:'https://usnewsamerica.com/the-morning-briefing-november-28-2026/'},
+{c:'tech',d:'28 Nov',t:'Hackers breach the US Air Force’s main cloud platform',b:'Intruders got into Cloud One, Reuters reported. Cyber Command was called in, migrations were paused and some users lost admin rights.',s:'Jeffery Mead, citing Reuters',u:'https://thejefferymead.substack.com/p/morning-briefing-november-28-2026'},
+{c:'tech',d:'28 Nov',t:'OpenAI countersues Apple',b:'The ChatGPT maker filed a countersuit against Apple, escalating a legal fight between the two companies.',s:'The Boston Report',u:'https://thebostonreport.com/2026/11/28/morning-briefing-november-28-2026'},
+{c:'tech',d:'28 Nov',t:'Loan filings place Nvidia Blackwell systems in Shanghai',b:'Bloomberg found two generations of Nvidia’s top AI systems listed at a Shanghai facility, though the filings do not show how they got there.',s:'The Morning Brief (Specter Works)',u:'https://specterworks.substack.com/p/the-morning-brief-2026-11-28'},
+{c:'sport',d:'29 Nov',h:1,k:'Antonelli wins',t:'Champion Antonelli wins in Qatar for his 10th victory',b:'Kimi Antonelli led a Mercedes one-two at Lusail, finishing 31.4 seconds ahead of George Russell, who started on pole but lost time when debris damaged his car. Oscar Piastri was third.',s:'Formula 1',u:'https://www.formula1.com/en/latest/article/antonelli-wins-qatar-grand-prix-as-car-damage-denies-mercedes-team-mate-russell-a-shot-at-victory.61oCN0LccWDDdxuxJJo8nT'},
+{c:'sport',d:'28 Nov',t:'USC routs UCLA 45-10 at the Rose Bowl',b:'Waymond Jordan scored three touchdowns in the crosstown rivalry game.',s:'US News America',u:'https://usnewsamerica.com/the-morning-briefing-november-29-2026/'},
+{c:'sport',d:'28 Nov',t:'UEFA investigates violence at two Europa League games',b:'Disciplinary cases were opened over trouble at Beşiktaş v Hapoel Be’er Sheva and Marseille v Levski Sofia.',s:'Anadolu Agency',u:'https://aa.com.tr/en/world/morning-briefing-nov-28-2026/4141123'},
+{c:'sport',d:'25 Nov',t:'A 15-year-old hits 204 off 53 balls',b:'India’s Vaibhav Sooryavanshi smashed a record 28 sixes in one of the fastest double centuries ever seen.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-25/'},
+{c:'ent',d:'29 Nov',t:'Beach Boys co-founder Mike Love dies at 85',b:'The singer, who co-founded the band in 1961, has died, his publicist said.',s:'US News America',u:'https://usnewsamerica.com/the-morning-briefing-november-29-2026/'},
+{c:'ent',d:'16 Nov',t:'Robert Pattinson is the new James Bond',b:'Amazon MGM confirmed him as the next 007, in a film directed by Denis Villeneuve from a script by Steven Knight.',s:'About Amazon',u:'https://www.aboutamazon.com/news/entertainment/james-bond-robert-pattinson-cast-amazon-mgm-film'},
+{c:'ent',d:'26 Nov',t:'The Hunger Games prequel leads the holiday box office',b:'Sunrise on the Reaping, in cinemas since 20 November, was tipped to take more than $85 million over the US Thanksgiving holiday.',s:'Long Story Short daily digest',u:'https://sheets.works/news/2026-11-26/'},
+{c:'game',d:'19 Nov',h:1,k:'GTA VI',t:'GTA VI is out and breaking records',b:'Rockstar’s sequel arrived after a 13-year wait. Sensor Tower estimated $1.84 billion in sales by launch morning, more than double GTA V’s launch record.',s:'Guinness World Records',u:'https://www.guinnessworldrecords.com/news/2026/11/gta-vi-is-finally-out-today-and-its-already-breaking-world-records'},
+{c:'game',d:'17 Nov',t:'GTA VI leads The Game Awards with eight nominations',b:'It faces 007 First Light, Control Resonant, Phantom Blade Zero, Resident Evil Requiem and The Legend of Zelda: Ocarina of Time for Game of the Year on 10 December.',s:'Inven Global',u:'https://www.invenglobal.com/articles/28731/gta-vi-007-first-light-and-ocarina-of-time-lead-the-game-awards-2026-game-of-the-year-nominees'}
+];
+const BARS=[['GTA 6 launch fever and live streams',462],['Robert Pattinson as Bond',271],['North Korea border imagery',189],['Hunger Games premiere memes',158],['GTA 6 release and spoiler dodging',149],['IShowSpeed meets Obama',108],['Melbourne Cup horse drama',52],['GTA VI NPC detail memes',41]];
+const FIGS=[['186','seats for PP, Vox and UPN in Spain’s provisional count'],['53','Vox seats, up from 33 in 2023'],['10','Antonelli’s wins this season'],['31.4s','his winning margin in Qatar'],['5.0','magnitude of the quake off Los Angeles'],['$15.1B','Cyber Monday forecast (Adobe)']];
+const CAL=[['30 Nov','Cyber Monday, forecast at $15.1 billion online'],['9 Dec','Tidal starts removing fully AI-made songs'],['10 Dec','The Game Awards in Los Angeles'],['16 Dec','Sheikh Hasina says she will return to Bangladesh'],['27 Dec','Serbia’s presidential election']];
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAL={world:['#1d3b63','#2f5a8f'],biz:['#6b4a12','#9a6c1f'],tech:['#0c4f5f','#157a8f'],sci:['#1f2757','#34407f'],sport:['#1b5a33','#2a7a47'],ent:['#5e1a33','#8a2a4b'],game:['#232629','#3a3f45']};
+const art=(c,seed)=>{
+  let s=(seed+1)*48271%2147483647;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const [a,b]=PAL[c]||PAL.world,L='rgba(255,255,255,.55)',F='rgba(255,255,255,.12)';
+  let g='';
+  if(c==='world'){const cx=230+r()*160,cy=110+r()*20,R=150;g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${F}"/>`+[0,1,2,3].map(i=>`<ellipse cx="${cx}" cy="${cy}" rx="${R*(.2+i*.27)}" ry="${R}" fill="none" stroke="${L}" stroke-width="1.5"/>`).join('')+[-2,-1,0,1,2].map(i=>`<path d="M${cx-Math.sqrt(R*R-(i*45)**2)} ${cy+i*45}H${cx+Math.sqrt(R*R-(i*45)**2)}" stroke="${L}" stroke-width="1.5"/>`).join('')+`<circle cx="${cx-40+r()*80}" cy="${cy-30+r()*60}" r="7" fill="#ff4d63"/>`}
+  else if(c==='biz'){let y=150,p=[];for(let i=0;i<=10;i++){y=Math.max(40,Math.min(190,y+(r()-.55)*46));p.push(`${i*40},${y.toFixed(0)}`)}g=[50,100,150,200].map(v=>`<path d="M0 ${v}H400" stroke="${F}" stroke-width="1.5"/>`).join('')+`<path d="M0 225L${p.join(' L')} L400 225Z" fill="${F}"/><path d="M${p.join(' L')}" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="400" cy="${p[10].split(',')[1]}" r="8" fill="#ff4d63"/>`}
+  else if(c==='tech'){for(let i=0;i<14;i++){const x=(r()*9|0)*44+24,y=(r()*5|0)*44+24,x2=x+((r()*3|0)-1)*88,y2=y+(r()>.5?44:0);g+=`<path d="M${x} ${y}H${x2}V${y2}" fill="none" stroke="${L}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="#fff"/>`}g+=`<rect x="150" y="70" width="100" height="84" rx="8" fill="${b}" stroke="#fff" stroke-width="3"/><rect x="176" y="96" width="48" height="32" rx="4" fill="#ff4d63"/>`}
+  else if(c==='sci'){for(let i=0;i<40;i++)g+=`<circle cx="${(r()*400).toFixed(0)}" cy="${(r()*225).toFixed(0)}" r="${(r()*1.6+.4).toFixed(1)}" fill="#fff" opacity=".7"/>`;const cx=200+r()*60,cy=112;g+=[1,2,3].map(i=>`<ellipse cx="${cx}" cy="${cy}" rx="${i*62}" ry="${i*20}" fill="none" stroke="${L}" stroke-width="1.5" transform="rotate(-14 ${cx} ${cy})"/>`).join('')+`<circle cx="${cx}" cy="${cy}" r="30" fill="#fff"/><circle cx="${cx+110}" cy="${cy-34}" r="9" fill="#ff4d63"/>`}
+  else if(c==='sport'){g=`<rect x="20" y="18" width="360" height="190" fill="none" stroke="${L}" stroke-width="3"/><path d="M200 18V208" stroke="${L}" stroke-width="3"/><circle cx="200" cy="113" r="38" fill="none" stroke="${L}" stroke-width="3"/><rect x="20" y="68" width="50" height="90" fill="none" stroke="${L}" stroke-width="3"/><rect x="330" y="68" width="50" height="90" fill="none" stroke="${L}" stroke-width="3"/>`+[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*50}" y="0" width="25" height="225" fill="${F}"/>`).join('')+`<circle cx="${110+r()*180}" cy="${60+r()*100}" r="10" fill="#fff" stroke="#ff4d63" stroke-width="4"/>`}
+  else if(c==='ent'){g=`<path d="M200 -10L80 225H320Z" fill="${F}"/><rect x="0" y="150" width="400" height="60" fill="rgba(0,0,0,.25)"/>`+[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="${i*42+6}" y="156" width="26" height="12" rx="2" fill="${L}"/><rect x="${i*42+6}" y="192" width="26" height="12" rx="2" fill="${L}"/>`).join('')+`<circle cx="${150+r()*100}" cy="70" r="26" fill="#fff"/><path d="M0 225Q200 120 400 225" fill="#ff4d63" opacity=".85"/>`}
+  else{for(let i=0;i<22;i++){const x=(r()*16|0)*25,y=(r()*9|0)*25;g+=`<rect x="${x}" y="${y}" width="22" height="22" fill="${r()>.8?'#ff4d63':F}"/>`}g+=`<rect x="140" y="80" width="120" height="66" rx="33" fill="#fff"/><path d="M172 104h10v-10h8v10h10v8h-10v10h-8v-10h-10z" fill="${a}"/><circle cx="226" cy="106" r="6" fill="#ff4d63"/><circle cx="240" cy="120" r="6" fill="${a}"/>`}
+  return `<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${seed}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="225" fill="url(#g${seed})"/>${g}</svg>`;
+};
+const card=(x,big)=>`<article class="card${big?' big':''}" id="s${x.i}"><div class="fig">${art(x.c,x.i)}</div><p class="tag">${esc(NAME[x.c])} <time>· ${esc(x.d)}</time></p><h3>${esc(x.t)}</h3><p>${esc(x.b)}</p><p class="src">Source: <a href="${esc(x.u)}" rel="noopener">${esc(x.s)}</a></p></article>`;
+const ALL=S.map((x,i)=>({...x,i}));
+const HOT=ALL.filter(x=>x.h);
+
+$('#links').innerHTML+=CATS.map(([id,l])=>`<a href="#${id}">${esc(l)}</a>`).join('')+'<a href="../archive.html">Archive</a>';
+$('#fsec').innerHTML=CATS.map(([id,l])=>`<li><a href="#${id}">${esc(l)}</a></li>`).join('');
+$('#ticker').innerHTML+=HOT.map(x=>`<a href="#s${x.i}" data-go="${x.i}">${esc(x.k||x.t)}</a>`).join('');
+$('#mid').innerHTML=HOT.slice(0,2).map(x=>`<article><div class="fig">${art(x.c,x.i)}</div><p class="kick">${esc(NAME[x.c])} <time>· ${esc(x.d)}</time></p><h3><a class="hl" href="#s${x.i}" data-go="${x.i}">${esc(x.t)}</a></h3><p>${esc(x.b)}</p></article>`).join('');
+const rest=[...HOT.slice(2),...ALL.filter(x=>!x.h)].slice(0,6);
+$('#most').innerHTML=rest.map(x=>`<li><div><a href="#s${x.i}" data-go="${x.i}">${esc(x.t)}</a><span>${esc(NAME[x.c])} · ${esc(x.d)}</span></div></li>`).join('');
+const mx=Math.max(...BARS.map(b=>b[1]));
+$('#rows').innerHTML=BARS.map(([l,v],i)=>`<div class="r${i===0?' top':''}"><span>${esc(l)}</span><div class="trk"><div class="fill" style="width:${(v/mx*100).toFixed(1)}%"></div></div><span class="v">${v}K</span></div>`).join('');
+$('#figs').innerHTML=FIGS.map(([n,l])=>`<div class="fg"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
+$('#cal').innerHTML=CAL.map(([d,l])=>`<li><time>${esc(d)}</time><span>${esc(l)}</span></li>`).join('');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+$('#stars').innerHTML=[...Array(90)].map(()=>`<circle cx="${(rnd()*800).toFixed(0)}" cy="${(rnd()*280).toFixed(0)}" r="${(rnd()*1.3+.3).toFixed(2)}" fill="#fff" opacity="${(rnd()*.6+.25).toFixed(2)}"/>`).join('');
+
+const render=q=>{
+  const w=q.trim().toLowerCase();
+  const out=CATS.map(([id,l])=>{
+    const list=ALL.filter(x=>x.c===id&&(!w||(x.t+' '+x.b+' '+l).toLowerCase().includes(w)));
+    if(!list.length)return '';
+    return `<section class="sec" id="${id}" aria-labelledby="h-${id}"><div class="wrap"><div class="sechd"><h2 id="h-${id}">${esc(l)}</h2><span>${list.length} ${list.length===1?'story':'stories'}</span></div><div class="grid">${list.map((x,j)=>card(x,j===0&&(list.length===3||list.length===7))).join('')}</div></div></section>`;
+  }).join('');
+  $('#sections').innerHTML=out||`<div class="wrap"><p class="empty">No stories match “${esc(q)}”. Try another word.</p></div>`;
+};
+const spy=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){for(const l of document.querySelectorAll('#links a'))l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id)}},{rootMargin:'-45% 0px -50% 0px'});
+const watch=()=>{spy.disconnect();for(const s of document.querySelectorAll('.sec[id]'))spy.observe(s)};
+render('');watch();
+$('#q').addEventListener('input',e=>{render(e.target.value);watch()});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-go]');if(!a)return;
+  if($('#q').value){$('#q').value='';render('');watch()}
+  const el=document.getElementById('s'+a.dataset.go);if(!el)return;
+  e.preventDefault();
+  el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+  el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+});
+}
+</script>
+</body>
+</html>
